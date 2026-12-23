@@ -656,3 +656,85 @@ input[type=checkbox]:not(.form-check-input) {
   .prx-doctor-settings form .form-select { flex:1; min-width:0; }
   .prx-home-hero { min-height:unset; }
 }
+
+
+/* Homepage v2 — image-led healthcare landing page + contact conversion */
+.prx-home-hero {
+  min-height:440px; overflow:hidden; position:relative;
+  background:
+    radial-gradient(circle at 84% 18%,rgba(58,154,232,.18),transparent 22rem),
+    linear-gradient(118deg,#f5faff 0%,#eaf5ff 53%,#f5fbff 100%);
+}
+.prx-home-hero .carousel-inner { min-height:440px; display:flex; align-items:stretch; }
+.prx-home-hero .carousel-item { min-height:440px; }
+.prx-home-hero .carousel-item>.row { min-height:340px; }
+.prx-home-hero h1 { max-width:720px; font-size:clamp(2.5rem,5vw,4.4rem); line-height:1.04; }
+.prx-home-hero .lead { max-width:610px; font-size:1.08rem; line-height:1.75; }
+.prx-home-hero img { max-height:330px!important; width:100%; object-fit:contain; filter:drop-shadow(0 18px 28px rgba(20,75,125,.12)); }
+.prx-home-hero .carousel-control-prev,.prx-home-hero .carousel-control-next { opacity:.85; }
+.prx-home-hero .carousel-control-prev-icon,.prx-home-hero .carousel-control-next-icon { width:2.4rem;height:2.4rem; }
+.prx-quick-pill { display:flex; align-items:center; gap:14px; padding:16px; min-height:86px; }
+.prx-quick-book { background:rgba(255,255,255,.96); border:1px solid #dce8f4; }
+.prx-home-contact { background:linear-gradient(180deg,#f4f9ff,#edf5fd); border-top:1px solid #e1edf8; border-bottom:1px solid #e1edf8; }
+.prx-contact-intro {
+  border-radius:26px; color:#fff;
+  background:radial-gradient(circle at 90% 0%,rgba(64,184,221,.28),transparent 18rem),linear-gradient(145deg,#082b4d,#0d5790 65%,#108c9d);
+  box-shadow:0 20px 48px rgba(8,52,91,.16);
+}
+.prx-contact-intro h2 { font-size:clamp(2rem,3.4vw,2.8rem); line-height:1.13; letter-spacing:-.045em; }
+.prx-contact-intro>p { color:rgba(255,255,255,.76); line-height:1.75; }
+.prx-contact-intro>.badge { color:#0b5794; background:#d9efff; padding:9px 13px; }
+.prx-contact-method { display:flex; align-items:center; gap:13px; margin-top:20px; }
+.prx-contact-icon {
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:42px;height:42px;border-radius:14px;color:#fff;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.17);
+}
+.prx-contact-icon svg { width:19px;height:19px; }
+.prx-contact-method small { display:block; color:rgba(255,255,255,.65); font-size:.76rem; margin-bottom:2px; }
+.prx-contact-method a,.prx-contact-method span:not(.prx-contact-icon) { color:#fff; font-weight:650; text-decoration:none; overflow-wrap:anywhere; }
+.prx-contact-method a:hover { text-decoration:underline; }
+.prx-contact-form-card {
+  background:#fff;border:1px solid #dfeaf5;border-radius:26px;
+  box-shadow:0 16px 45px rgba(13,55,91,.075);
+}
+.prx-contact-form-card h3 { color:#102f4e; letter-spacing:-.04em; }
+.prx-contact-form-card .form-control { min-height:48px; }
+.prx-contact-form-card textarea.form-control { min-height:125px; }
+.prx-contact-form-card .btn { min-height:48px; }
+.prx-doc-avatar {
+  display:block!important; width:118px!important;height:118px!important;
+  max-width:100%; object-fit:cover!important; object-position:center 25%;
+  border-radius:24px!important; margin-left:auto!important;margin-right:auto!important;
+  background:linear-gradient(145deg,#e5f2ff,#f4faff);
+  border:1px solid #d7e8f8!important;
+  box-shadow:0 8px 22px rgba(13,61,105,.10)!important;
+}
+.prx-doctor-card {
+  min-width:0; height:100%; padding:22px!important;
+  display:flex; flex-direction:column; align-items:stretch;
+}
+.prx-doctor-card .prx-doc-avatar { flex:0 0 auto; }
+.prx-doctor-card h6,.prx-doctor-card h5 { overflow-wrap:anywhere; }
+.prx-doctor-card p { flex:1 1 auto; }
+.prx-doctor-card .btn { margin-top:auto; }
+.prx-doctors-scroll { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; }
+.prx-doctors-scroll>div { flex:0 0 280px; scroll-snap-align:start; }
+.prx-home-contact { scroll-margin-top:90px; }
+@media(max-width:991.98px) {
+  .prx-home-hero,.prx-home-hero .carousel-inner,.prx-home-hero .carousel-item { min-height:unset; }
+  .prx-home-hero .carousel-item>.row { min-height:unset; }
+  .prx-home-hero h1 { font-size:clamp(2.4rem,7vw,3.6rem); }
+}
+@media(max-width:767.98px) {
+  .prx-home-hero { border-radius:20px; }
+  .prx-home-hero .carousel-item { padding:28px 22px!important; }
+  .prx-home-hero img { max-height:220px!important; margin-top:8px; }
+  .prx-home-hero .carousel-control-prev,.prx-home-hero .carousel-control-next { display:none; }
+  .prx-quick-pill { min-height:76px; padding:11px; }
+  .prx-quick-pill .text-muted { font-size:10px!important; }
+  .prx-contact-intro,.prx-contact-form-card { border-radius:20px; }
+  .prx-doc-avatar { width:104px!important;height:104px!important; }
+  .prx-doctor-card { padding:17px!important; }
+  .prx-doctors-scroll>div { flex-basis:245px; }
+}
