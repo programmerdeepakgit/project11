@@ -629,3 +629,30 @@ input[type=checkbox]:not(.form-check-input) {
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+
+/* Doctor management editor and profile refinements */
+.prx-doctor-settings { gap:18px; }
+.prx-doctor-settings form { flex-wrap:wrap; }
+.prx-doctor-settings .form-select { min-width:190px; }
+.prx-doctor-editor { padding:22px; }
+.prx-doctor-editor label { display:inline-block; margin-bottom:6px; color:#405a75; }
+.prx-doctor-editor .form-control-sm,.prx-doctor-editor .form-select-sm { min-height:40px; }
+.prx-doctor-editor .form-check { display:flex; align-items:center; gap:8px; padding-left:0; }
+.prx-doctor-editor .form-check-input { float:none; margin:0; }
+.prx-doctor-editor .form-check-label { margin:0; }
+.prx-doctor-editor textarea { min-height:76px; }
+.prx-doctors-hero { min-height:190px; display:flex; flex-direction:column; justify-content:center; }
+.prx-home-hero { min-height:390px; }
+.prx-doctor-card { overflow:hidden; position:relative; }
+.prx-doctor-card:before {
+  content:""; position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg,#1768c4,#32b4d2);
+}
+.prx-doctor-card .prx-doc-avatar { margin-top:8px; }
+@media(max-width:767.98px) {
+  .prx-doctor-editor { padding:16px; }
+  .prx-doctor-settings form { width:100%; }
+  .prx-doctor-settings form .form-select { flex:1; min-width:0; }
+  .prx-home-hero { min-height:unset; }
+}
