@@ -2,6 +2,9 @@
 require_once __DIR__ . '/app/bootstrap.php';
 
 use App\Core\Database;
+use App\Core\Csrf;
+use App\Core\Validator;
+use App\Services\NotificationService;
 
 $contactSent = false;
 $contactError = '';
