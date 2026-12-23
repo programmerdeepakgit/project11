@@ -326,7 +326,7 @@ require __DIR__ . '/app/Views/layout_header.php';
 <?php endif; ?>
 
 <!-- HOMEPAGE CONTACT / QUICK ENQUIRY -->
-<section class="prx-home-contact py-5">
+<section id="home-contact" class="prx-home-contact py-5">
   <div class="container">
     <div class="row align-items-stretch g-4">
       <div class="col-lg-5">
