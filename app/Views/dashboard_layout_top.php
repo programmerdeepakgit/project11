@@ -50,8 +50,8 @@ $navItems = $isAdmin ? $adminNav : $staffNav;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($dashTitle) ?> — <?= e(get_setting('business_name')) ?></title>
   <link rel="icon" href="<?= e(base_url(get_setting('favicon_path', 'assets/images/favicon.svg'))) ?>">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= e(base_url('assets/css/style.css')) ?>" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="<?= e(base_url('assets/css/style.css?v=20261223')) ?>" rel="stylesheet">
 </head>
 <body>
 <div class="prx-dash-wrap">
