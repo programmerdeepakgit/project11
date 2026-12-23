@@ -13,7 +13,7 @@ require __DIR__ . '/app/Views/layout_header.php';
 ?>
 <section class="py-4 py-md-5">
   <div class="container">
-    <div class="prx-hero-light p-4 p-lg-5 mb-5">
+    <div class="prx-hero-light prx-doctors-hero p-4 p-lg-5 mb-5">
       <span class="prx-hero-badge-light mb-2"><i data-lucide="stethoscope" style="width:15px;height:15px"></i>Medical Specialists</span>
       <h1 class="fw-bold mb-1" style="color:var(--prx-dark);">Doctors &amp; Specialists</h1>
       <p class="text-muted mb-0">Experienced medical specialists associated with <?= e(get_setting('business_name')) ?>.</p>
@@ -28,7 +28,7 @@ require __DIR__ . '/app/Views/layout_header.php';
       <div class="<?= $docMode === 'horizontal' ? 'prx-doctors-scroll' : 'row g-4' ?>">
         <?php foreach ($doctors as $doc): ?>
           <div class="<?= $docMode === 'horizontal' ? '' : 'col-sm-6 col-lg-3' ?>">
-            <div class="prx-card p-4 h-100 text-center">
+            <div class="prx-card prx-doctor-card p-4 h-100 text-center">
               <img src="<?= e($doc['photo'] ? base_url($doc['photo']) : base_url('assets/images/placeholder-doctor.svg')) ?>" alt="<?= e($doc['name']) ?>" class="prx-doc-avatar mb-3">
               <h5 class="fw-bold mb-1"><?= e($doc['name']) ?></h5>
               <div class="small text-primary fw-semibold mb-2"><?= e($doc['designation']) ?></div>
