@@ -1,0 +1,18 @@
+# Prakash Digital X-Ray & Ultrasound - Apache Configuration (InfinityFree Compatible)
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Protect sensitive files
+    RewriteRule ^(config\.php|DATABASE_SCHEMA\.sql|app/|storage/) - [F,L]
+
+    # Friendly service URLs: /services/digital-x-ray.php -> service.php?slug=digital-x-ray
+    RewriteRule ^services/([a-zA-Z0-9\-]+)\.php$ service.php?slug=$1 [L,QSA]
+
+    # Friendly doctor URLs: /doctors/sample-radiologist.php -> doctor.php?slug=sample-radiologist
+    RewriteRule ^doctors/([a-zA-Z0-9\-]+)\.php$ doctor.php?slug=$1 [L,QSA]
+
+    # Sitemap
+    RewriteRule ^sitemap\.xml$ sitemap.xml.php [L]
+</IfModule>

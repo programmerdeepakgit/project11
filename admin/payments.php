@@ -1,0 +1,1 @@
+<?php require_once dirname(__DIR__) . '/app/bootstrap.php'; \App\Core\Auth::requireAdmin(); require dirname(__DIR__) . '/app/Views/shared/payments_view.php';

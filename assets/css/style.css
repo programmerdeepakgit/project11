@@ -1,0 +1,418 @@
+:root {
+  --prx-primary: #1262B8;
+  --prx-secondary: #2589D8;
+  --prx-dark: #0E3A67;
+  --prx-light: #EAF4FF;
+  --prx-bg: #F5F9FF;
+  --prx-white: #FFFFFF;
+  --prx-text: #15304B;
+  --prx-muted: #5F738A;
+  --prx-success: #16865B;
+  --prx-warning: #E7A33E;
+  --prx-error: #D94B4B;
+  --prx-border: #D9E7F6;
+  --prx-radius: 18px;
+  --prx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --prx-shadow-sm: 0 6px 18px rgba(14, 58, 103, 0.06);
+  --prx-shadow-md: 0 14px 34px rgba(14, 58, 103, 0.10);
+  --prx-shadow-3d: 0 10px 24px rgba(18, 98, 184, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--prx-bg);
+  color: var(--prx-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--prx-primary); text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: var(--prx-dark); }
+
+/* ==========================================================================
+   FUTURISTIC 3D TACTILE BUTTONS & INTERACTIVE CONTROLS
+   ========================================================================== */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.22s var(--prx-ease), box-shadow 0.22s var(--prx-ease), background 0.22s ease, border-color 0.22s ease;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.985) !important;
+}
+.btn-sm { border-radius: 999px; }
+
+.btn-prx-primary, .btn-primary {
+  background: linear-gradient(135deg, #1262B8 0%, #2589D8 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: var(--prx-shadow-3d);
+}
+.btn-prx-primary:hover, .btn-primary:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #0E529C 0%, #1D7AC4 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(18, 98, 184, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-prx-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  color: var(--prx-dark);
+  border: 1.5px solid #B8D4F2;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(14, 58, 103, 0.08);
+}
+.btn-prx-glass:hover {
+  background: #FFFFFF;
+  color: var(--prx-primary);
+  border-color: var(--prx-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(18, 98, 184, 0.14);
+}
+
+.btn-outline-primary {
+  border-width: 1.5px;
+  border-color: #B4D2F0;
+  color: var(--prx-primary);
+  background: rgba(255, 255, 255, 0.7);
+}
+.btn-outline-primary:hover {
+  background: var(--prx-primary);
+  border-color: var(--prx-primary);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(18, 98, 184, 0.22);
+}
+
+/* Modern Futuristic Form Controls, Checkboxes & Switches */
+.form-control, .form-select {
+  border-radius: 12px;
+  border: 1.5px solid var(--prx-border);
+  background-color: #FFFFFF;
+  padding: 0.56rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.form-control-sm, .form-select-sm {
+  border-radius: 10px;
+  padding: 0.38rem 0.72rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--prx-secondary);
+  box-shadow: 0 0 0 4px rgba(37, 137, 216, 0.15);
+}
+
+.form-check-input {
+  width: 1.2em;
+  height: 1.2em;
+  border: 1.8px solid #9FC0E4;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s var(--prx-ease);
+}
+.form-check-input:checked {
+  background-color: var(--prx-primary);
+  border-color: var(--prx-primary);
+  box-shadow: 0 3px 10px rgba(18, 98, 184, 0.32);
+}
+.form-switch .form-check-input {
+  width: 2.5em;
+  height: 1.3em;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   NAVBAR
+   ========================================================================== */
+.prx-navbar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(217, 231, 246, 0.85);
+  box-shadow: 0 4px 20px rgba(14, 58, 103, 0.04);
+  z-index: 1030;
+}
+.prx-nav-link {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--prx-text);
+  padding: 0.48rem 0.95rem !important;
+  border-radius: 999px;
+  transition: all 0.22s var(--prx-ease);
+}
+.prx-nav-link:hover, .prx-nav-link.active {
+  color: var(--prx-primary);
+  background: var(--prx-light);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   LIGHT MEDICAL FUTURISTIC HERO (Inspired by Reference Image)
+   ========================================================================== */
+.prx-hero-light {
+  background: linear-gradient(135deg, #E8F3FF 0%, #D4E8FF 48%, #F4F9FF 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  color: var(--prx-dark);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(14, 58, 103, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.prx-hero-light::before {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 137, 216, 0.16), transparent 70%);
+  top: -140px;
+  right: -90px;
+  pointer-events: none;
+}
+.prx-hero-badge-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #C5DDF6;
+  color: var(--prx-primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(18, 98, 184, 0.08);
+}
+
+.prx-hero-wrap {
+  background: linear-gradient(125deg, #0E3A67 0%, #1262B8 55%, #2589D8 100%);
+  border-radius: 26px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(14, 58, 103, 0.18);
+}
+
+/* 4 Floating Quick-Feature 3D Pills */
+.prx-quick-pill {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid #DCEAF8;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 12px 28px rgba(14, 58, 103, 0.08), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.25s var(--prx-ease), box-shadow 0.25s var(--prx-ease), border-color 0.25s ease;
+}
+.prx-quick-pill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(18, 98, 184, 0.14);
+  border-color: #9AC3EC;
+}
+
+/* Quick Booking Bar */
+.prx-quick-book {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid #D4E4F5;
+  border-radius: 22px;
+  box-shadow: 0 18px 42px rgba(14, 58, 103, 0.09);
+}
+
+/* ==========================================================================
+   3D ELEVATED CARDS & SECTIONS
+   ========================================================================== */
+.prx-card {
+  background: #FFFFFF;
+  border: 1px solid var(--prx-border);
+  border-radius: var(--prx-radius);
+  box-shadow: var(--prx-shadow-sm);
+  transition: transform 0.25s var(--prx-ease), box-shadow 0.25s var(--prx-ease), border-color 0.25s ease;
+}
+.prx-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(14, 58, 103, 0.12);
+  border-color: #A7CBEF;
+}
+.prx-card-featured {
+  background: linear-gradient(155deg, #1262B8 0%, #1B87A8 100%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 18px 38px rgba(18, 98, 184, 0.24);
+}
+.prx-card-featured .text-muted { color: rgba(255, 255, 255, 0.85) !important; }
+
+.prx-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #EAF4FF, #D7EAFE);
+  color: var(--prx-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px rgba(18, 98, 184, 0.1);
+}
+
+/* 3D Layered About Frame */
+.prx-about-frame {
+  position: relative;
+  border-radius: 24px;
+  padding: 10px;
+  background: linear-gradient(135deg, #FFFFFF, #EAF4FF);
+  border: 1px solid #CFE3F7;
+  box-shadow: 12px 14px 0 rgba(18, 98, 184, 0.12), 0 18px 38px rgba(14, 58, 103, 0.10);
+}
+
+/* Doctor Circular Ring Avatar */
+.prx-doc-avatar {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 3px #CFE3F7, 0 10px 22px rgba(14, 58, 103, 0.12);
+  transition: transform 0.25s var(--prx-ease);
+}
+.prx-card:hover .prx-doc-avatar {
+  transform: scale(1.04);
+}
+
+/* Marquee Ticker */
+.prx-ticker {
+  background: linear-gradient(90deg, #0E3A67, #1262B8, #19879A);
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 13px 0;
+}
+.prx-ticker-track {
+  display: inline-flex;
+  gap: 36px;
+  animation: prxTicker 28s linear infinite;
+}
+@keyframes prxTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Doctor Horizontal Scroll Mode */
+.prx-doctors-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x mandatory;
+}
+.prx-doctors-scroll > div {
+  min-width: 270px;
+  scroll-snap-align: start;
+}
+
+/* Footer */
+.prx-footer {
+  background: #0B1B2B;
+  color: #CBD9E6;
+}
+.prx-footer h6 { color: #FFFFFF; font-weight: 700; }
+.prx-footer a { color: #A9C2DA; }
+.prx-footer a:hover { color: #FFFFFF; }
+
+/* Floating Actions */
+.prx-float-actions {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 1020;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.prx-float-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s var(--prx-ease);
+}
+.prx-float-btn:hover { transform: translateY(-2px) scale(1.05); color: #fff; }
+
+/* Mobile Sticky Bottom CTA */
+@media (max-width: 767.98px) {
+  body { padding-bottom: 68px; }
+  .prx-mobile-sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--prx-border);
+    padding: 10px 14px;
+    z-index: 1025;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 -6px 20px rgba(14, 58, 103, 0.08);
+  }
+  .prx-float-actions { bottom: 78px; }
+}
+
+/* ==========================================================================
+   DASHBOARD LAYOUT (Modern & Futuristic Polish)
+   ========================================================================== */
+.prx-dash-wrap { display: flex; min-height: 100vh; }
+.prx-sidebar {
+  width: 265px;
+  background: linear-gradient(180deg, #0C3258 0%, #103B65 60%, #124E85 100%);
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 4px 0 24px rgba(14, 58, 103, 0.1);
+}
+.prx-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  padding: 10px 15px;
+  border-radius: 12px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.91rem;
+  transition: all 0.2s var(--prx-ease);
+}
+.prx-sidebar .nav-link:hover, .prx-sidebar .nav-link.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 600;
+  transform: translateX(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.prx-dash-main { flex: 1; min-width: 0; background: var(--prx-bg); }
+.prx-stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--prx-border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: var(--prx-shadow-sm);
+  transition: transform 0.22s var(--prx-ease), box-shadow 0.22s var(--prx-ease);
+}
+.prx-stat-card:hover {
+  box-shadow: 0 14px 30px rgba(14, 58, 103, 0.09);
+}
+
+.prx-toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1090;
+  max-width: 360px;
+}
