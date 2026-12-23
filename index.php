@@ -3,6 +3,30 @@ require_once __DIR__ . '/app/bootstrap.php';
 
 use App\Core\Database;
 
+$contactSent = false;
+$contactError = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['home_contact_form'] ?? '') === '1') {
+    Csrf::requireValid();
+    $contactName = trim($_POST['contact_name'] ?? '');
+    $contactMobile = Validator::normalizeMobile($_POST['contact_mobile'] ?? '');
+    $contactEmail = trim($_POST['contact_email'] ?? '');
+    $contactMessage = trim($_POST['contact_message'] ?? '');
+
+    if ($contactName === '' || $contactMessage === '') {
+        $contactError = 'Please enter your name and message.';
+    } elseif (!Validator::isIndianMobile($contactMobile)) {
+        $contactError = 'Please enter a valid 10-digit Indian mobile number.';
+    } elseif ($contactEmail !== '' && !Validator::isValidEmail($contactEmail)) {
+        $contactError = 'Please enter a valid email address.';
+    } else {
+        $contactDb = Database::pdo();
+        $contactStmt = $contactDb->prepare("INSERT INTO contact_messages (name, mobile, email, message) VALUES (?, ?, ?, ?)");
+        $contactStmt->execute([$contactName, $contactMobile, $contactEmail ?: null, $contactMessage]);
+        NotificationService::create('admin', 'contact_message', "New Contact Message from $contactName", "$contactMobile: " . mb_substr($contactMessage, 0, 80), 'messages.php');
+        $contactSent = true;
+    }
+}
+
 $pdo = Database::pdo();
 $banners = $pdo->query("SELECT * FROM banners WHERE is_active = 1 ORDER BY display_order ASC")->fetchAll();
 $categories = $pdo->query("SELECT * FROM service_categories WHERE is_active = 1 ORDER BY display_order ASC")->fetchAll();
@@ -33,8 +57,8 @@ require __DIR__ . '/app/Views/layout_header.php';
             <div class="row align-items-center g-4">
               <div class="col-lg-7">
                 <span class="prx-hero-badge-light mb-3"><i data-lucide="shield-check" style="width:16px;height:16px"></i>Phulwari Sharif, Patna</span>
-                <h1 class="display-5 fw-extrabold mb-3" style="color:var(--prx-dark);">Healthy You...<br>Our Mission</h1>
-                <p class="lead text-muted mb-4">Quality Digital X-Ray, Ultrasound, CT Scan &amp; Pathology services with Care, Accuracy &amp; Private Online Reports.</p>
+                <h1 class="display-5 fw-extrabold mb-3" style="color:var(--prx-dark);">On a Pursuit of<br>Better Medicine</h1>
+                <p class="lead text-muted mb-4">Advanced Digital X-Ray, Ultrasound, CT Scan &amp; Pathology services with attentive care, accurate imaging and secure online reports.</p>
                 <div class="d-flex flex-wrap gap-3">
                   <a href="<?= e(base_url('book.php')) ?>" class="btn btn-prx-primary px-4 py-2">Book Appointment &rarr;</a>
                   <a href="<?= e(base_url('check-report.php')) ?>" class="btn btn-prx-glass px-4 py-2">Check Report &rarr;</a>
@@ -264,7 +288,7 @@ require __DIR__ . '/app/Views/layout_header.php';
         <?php foreach ($doctors as $doc): ?>
           <div class="<?= $docMode === 'horizontal' ? '' : 'col-sm-6 col-lg-3' ?>">
             <div class="prx-card prx-doctor-card p-4 h-100 text-center">
-              <img src="<?= e($doc['photo'] ? base_url($doc['photo']) : base_url('assets/images/placeholder-doctor.svg')) ?>" alt="<?= e($doc['name']) ?>" class="prx-doc-avatar mb-3">
+              <img src="<?= e($doc['photo'] ? base_url($doc['photo']) : base_url('assets/images/placeholder-doctor.svg')) ?>" alt="<?= e($doc['name']) ?>" class="prx-doc-avatar mb-3" loading="lazy" onerror="this.onerror=null;this.src='<?= e(base_url('assets/images/placeholder-doctor.svg')) ?>';">
               <h6 class="fw-bold mb-1"><?= e($doc['name']) ?></h6>
               <div class="small text-primary fw-semibold mb-2"><?= e($doc['designation']) ?></div>
               <p class="small text-muted mb-3"><?= e($doc['short_intro']) ?></p>
@@ -289,7 +313,7 @@ require __DIR__ . '/app/Views/layout_header.php';
       <?php foreach ($publicStaff as $st): ?>
         <div class="col-6 col-md-3">
           <div class="prx-card prx-doctor-card p-3 text-center h-100">
-            <img src="<?= e($st['photo'] ? base_url($st['photo']) : base_url('assets/images/placeholder-doctor.svg')) ?>" alt="<?= e($st['full_name']) ?>" class="prx-doc-avatar mb-2" style="width:90px;height:90px;">
+            <img src="<?= e($st['photo'] ? base_url($st['photo']) : base_url('assets/images/placeholder-doctor.svg')) ?>" alt="<?= e($st['full_name']) ?>" class="prx-doc-avatar mb-2" style="width:90px;height:90px;" loading="lazy" onerror="this.onerror=null;this.src='<?= e(base_url('assets/images/placeholder-doctor.svg')) ?>';">
             <h6 class="fw-bold mb-0"><?= e($st['full_name']) ?></h6>
             <div class="small text-primary mb-1"><?= e($st['designation']) ?></div>
             <p class="small text-muted mb-0"><?= e($st['short_bio']) ?></p>
@@ -300,6 +324,75 @@ require __DIR__ . '/app/Views/layout_header.php';
   </div>
 </section>
 <?php endif; ?>
+
+<!-- HOMEPAGE CONTACT / QUICK ENQUIRY -->
+<section class="prx-home-contact py-5">
+  <div class="container">
+    <div class="row align-items-stretch g-4">
+      <div class="col-lg-5">
+        <div class="prx-contact-intro h-100 p-4 p-lg-5">
+          <span class="badge rounded-pill mb-3">We're here to help</span>
+          <h2 class="fw-bold mb-3">Talk to our diagnostic care team.</h2>
+          <p class="mb-4">Have a question about a scan, appointment, report or preparation? Contact the centre using the option that works best for you.</p>
+          <div class="prx-contact-method">
+            <span class="prx-contact-icon"><i data-lucide="phone"></i></span>
+            <div><small>Call our centre</small><a href="tel:<?= e($phone) ?>"><?= e($phone) ?></a></div>
+          </div>
+          <div class="prx-contact-method">
+            <span class="prx-contact-icon"><i data-lucide="message-circle"></i></span>
+            <div><small>WhatsApp enquiries</small><a href="https://wa.me/<?= e($whatsapp) ?>" target="_blank" rel="noopener">Chat with our team</a></div>
+          </div>
+          <div class="prx-contact-method">
+            <span class="prx-contact-icon"><i data-lucide="map-pin"></i></span>
+            <div><small>Visit the centre</small><span>B Sector, Phulwari Sharif, Patna 801505</span></div>
+          </div>
+          <div class="prx-contact-method">
+            <span class="prx-contact-icon"><i data-lucide="clock-3"></i></span>
+            <div><small>Opening hours</small><span><?= e($hours) ?></span></div>
+          </div>
+          <a href="<?= e($mapsUrl) ?>" target="_blank" rel="noopener" class="btn btn-light rounded-pill px-4 mt-4">Get directions <i data-lucide="arrow-up-right" class="ms-1"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="prx-contact-form-card h-100 p-4 p-lg-5">
+          <span class="badge bg-primary-subtle text-primary rounded-pill mb-3">Send an enquiry</span>
+          <h3 class="fw-bold mb-2">How can we assist you?</h3>
+          <p class="text-muted mb-4">Leave your details and our team can get back to you.</p>
+          <?php if ($contactSent): ?>
+            <div class="alert alert-success">Thank you. Your enquiry has been sent to our centre team.</div>
+          <?php endif; ?>
+          <?php if ($contactError !== ''): ?>
+            <div class="alert alert-danger"><?= e($contactError) ?></div>
+          <?php endif; ?>
+          <form method="post" action="<?= e(base_url('index.php#home-contact')) ?>" class="row g-3">
+            <?= Csrf::field() ?>
+            <input type="hidden" name="home_contact_form" value="1">
+            <div class="col-md-6">
+              <label class="form-label" for="homeContactName">Your name *</label>
+              <input id="homeContactName" type="text" name="contact_name" class="form-control" maxlength="120" autocomplete="name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="homeContactMobile">Mobile number *</label>
+              <input id="homeContactMobile" type="tel" name="contact_mobile" class="form-control" inputmode="numeric" maxlength="15" autocomplete="tel" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="homeContactEmail">Email address <span class="text-muted fw-normal">(optional)</span></label>
+              <input id="homeContactEmail" type="email" name="contact_email" class="form-control" maxlength="190" autocomplete="email">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="homeContactMessage">How can we help? *</label>
+              <textarea id="homeContactMessage" name="contact_message" rows="4" class="form-control" maxlength="3000" required placeholder="Tell us about your query..."></textarea>
+            </div>
+            <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+              <button type="submit" class="btn btn-prx-primary px-4 py-2">Send enquiry <i data-lucide="arrow-right" class="ms-1"></i></button>
+              <span class="small text-muted">For urgent assistance, please call the centre.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- NEED HELP CTA BAR (Reference Image Bottom Blue Strip) -->
 <section class="py-4">
