@@ -26,7 +26,7 @@ require __DIR__ . '/app/Views/layout_header.php';
 <!-- LIGHT FUTURISTIC MEDICAL HERO -->
 <section class="py-3 py-md-4">
   <div class="container">
-    <div id="prxHeroCarousel" class="carousel slide prx-hero-light" data-bs-ride="carousel">
+    <div id="prxHeroCarousel" class="carousel slide prx-hero-light prx-home-hero" data-bs-ride="carousel">
       <div class="carousel-inner">
         <?php if (empty($banners)): ?>
           <div class="carousel-item active p-4 p-lg-5">
@@ -263,7 +263,7 @@ require __DIR__ . '/app/Views/layout_header.php';
       <div class="<?= $docMode === 'horizontal' ? 'prx-doctors-scroll' : 'row g-4' ?>">
         <?php foreach ($doctors as $doc): ?>
           <div class="<?= $docMode === 'horizontal' ? '' : 'col-sm-6 col-lg-3' ?>">
-            <div class="prx-card p-4 h-100 text-center">
+            <div class="prx-card prx-doctor-card p-4 h-100 text-center">
               <img src="<?= e($doc['photo'] ? base_url($doc['photo']) : base_url('assets/images/placeholder-doctor.svg')) ?>" alt="<?= e($doc['name']) ?>" class="prx-doc-avatar mb-3">
               <h6 class="fw-bold mb-1"><?= e($doc['name']) ?></h6>
               <div class="small text-primary fw-semibold mb-2"><?= e($doc['designation']) ?></div>
@@ -288,7 +288,7 @@ require __DIR__ . '/app/Views/layout_header.php';
     <div class="row g-4 justify-content-center">
       <?php foreach ($publicStaff as $st): ?>
         <div class="col-6 col-md-3">
-          <div class="prx-card p-3 text-center h-100">
+          <div class="prx-card prx-doctor-card p-3 text-center h-100">
             <img src="<?= e($st['photo'] ? base_url($st['photo']) : base_url('assets/images/placeholder-doctor.svg')) ?>" alt="<?= e($st['full_name']) ?>" class="prx-doc-avatar mb-2" style="width:90px;height:90px;">
             <h6 class="fw-bold mb-0"><?= e($st['full_name']) ?></h6>
             <div class="small text-primary mb-1"><?= e($st['designation']) ?></div>
