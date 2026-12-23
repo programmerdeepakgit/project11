@@ -34,7 +34,7 @@ $activeDash = 'doctors';
 $dashTitle = 'Doctors Management (4 Sample Profiles)';
 require dirname(__DIR__) . '/app/Views/dashboard_layout_top.php';
 ?>
-<div class="prx-stat-card mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+<div class="prx-stat-card prx-doctor-settings mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
   <div class="small text-muted">Sample profiles remain unpublished until you enter verified details and check <strong>Publish</strong>.</div>
   <form method="post" class="d-flex gap-2 align-items-center">
     <?= Csrf::field() ?>
@@ -48,8 +48,8 @@ require dirname(__DIR__) . '/app/Views/dashboard_layout_top.php';
 </div>
 
 <?php foreach ($doctors as $d): ?>
-  <div class="prx-stat-card mb-3">
-    <form method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+  <div class="prx-stat-card prx-doctor-editor mb-3">
+    <form method="post" enctype="multipart/form-data" class="row g-3 align-items-end">
       <?= Csrf::field() ?>
       <input type="hidden" name="action" value="save_doctor">
       <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">
@@ -61,8 +61,8 @@ require dirname(__DIR__) . '/app/Views/dashboard_layout_top.php';
       <div class="col-md-3"><label class="small fw-semibold">Availability</label><input type="text" name="availability" value="<?= e($d['availability']) ?>" class="form-control form-control-sm"></div>
       <div class="col-md-4"><label class="small fw-semibold">Short Intro</label><input type="text" name="short_intro" value="<?= e($d['short_intro']) ?>" class="form-control form-control-sm"></div>
       <div class="col-md-3"><label class="small fw-semibold">Photo</label><input type="file" name="photo" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp"></div>
-      <div class="col-md-2 d-flex align-items-center gap-2">
-        <label class="small fw-bold"><input type="checkbox" name="is_published" value="1" <?= $d['is_published']?'checked':'' ?>> Publish</label>
+      <div class="col-md-2 d-flex align-items-center gap-3">
+        <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="publishDoctor<?= (int) $d['id'] ?>" name="is_published" value="1" <?= $d['is_published']?'checked':'' ?>><label class="form-check-label small fw-semibold" for="publishDoctor<?= (int) $d['id'] ?>">Publish</label></div>
         <button class="btn btn-sm btn-primary">Save</button>
       </div>
       <div class="col-12"><textarea name="detailed_intro" rows="2" class="form-control form-control-sm" placeholder="Detailed biography..."><?= e($d['detailed_intro']) ?></textarea></div>
